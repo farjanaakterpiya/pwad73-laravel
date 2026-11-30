@@ -10,4 +10,3 @@ Route::get('/', function () {
 Route::get('/student', [StudentController::class, 'index']);
 Route::get('/student/create', [StudentController::class, 'create'])->name('studentnew');
 Route::get('/student/store', [StudentController::class, 'store'])->name('student.store');
-
