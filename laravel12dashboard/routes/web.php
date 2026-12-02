@@ -1,11 +1,19 @@
 <?php
 
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/sample', function () {
+    //return view('backend.layouts.app');
+    return view('backend.layouts.sample');
+})->middleware(['auth', 'verified'])->name('sample');
+
+
 
 Route::get('/dashboard', function () {
     //return view('backend.layouts.app');
@@ -17,5 +25,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+ Route::resource('/products',ProductController::class)->middleware(['auth', 'verified']);
 
 require __DIR__.'/auth.php';
