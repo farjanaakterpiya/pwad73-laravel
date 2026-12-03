@@ -13,7 +13,7 @@ class ProductController extends Controller
     public function index()
     {
        $products = Product::all();
-       return view('backend.products.index',compact('products'));
+        return view('backend.products.index', compact('products'));
     }
 
     /**
@@ -33,17 +33,38 @@ class ProductController extends Controller
         $product = new Product();
         $request->validate([
             'name' =>'required|max:50|min:5',
-            'description' => 'required',
-            'price' => 'required',
-            'quantity' => 'required',
+            'description' => 'required|max:300|min:5',
+            'price' => 'required|gt:0',
+            'quantity' => 'required|gt:0',
+            'photo' => 'image|mimes:jpeg,png,jpg|max:2048',
 
         ]);
 
+       
+    //Data insert
+        $imageName = 'PR'.time().'.'.$request->featured_photo->extension();
+        //upoad photo
+        $request->file('featured_photo')->move(public_path('backend/product_featured_photos'), $imageName);
+        
         $product->name = $request->name;
         $product->description = $request->description;
         $product->price = $request->price;
         $product->quantity = $request->quantity;
+        $product->featured_photo ='backend/product_featured_photos/'. $imageName;
+        //$product->featured_photo = $request->file('featured_photo');
+
+        //Upload photo
+        //$request->photo->move(public_path('product_featured_photos'), $imageName);
+        
+
+        
+        
+        
+        //dd($request->file('featured_photo'));
+
+
         $product->save();
+        return redirect("/products")->with('success','Product created successfully');
     }
 
     /**
@@ -75,6 +96,8 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
-        //
+        //dd($product);
+        $product->delete();
+        return redirect("/products")->with('success','Product deleted successfully');
     }
 }

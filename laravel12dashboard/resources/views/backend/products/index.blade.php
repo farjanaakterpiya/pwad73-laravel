@@ -35,10 +35,17 @@
                 <!--begin::Card-->
                 <div class="card mb-4">
                   <!--begin::Card Header-->
+
+                  @session('success')
+                  <div class="alert alert-success" role="alert">
+                    {{$value}}
+                  </div>
+                  @endsession
+
                   <div class="card-header">
                     <div class="row g-2 align-items-center">
                       <div class="col-12 col-md-4">
-                        <h3 class="card-title">User Directory</h3>
+                        <h3 class="card-title">Product List</h3>
                       </div>
                       <div class="col-12 col-md-8">
                         <div class="d-flex flex-wrap justify-content-md-end gap-2">
@@ -66,15 +73,13 @@
                             <option value="author">Author</option>
                             <option value="subscriber">Subscriber</option>
                           </select>
-                          <button
-                            type="button"
+                         <a
+                            href="{{ route('products.create')}}"
                             class="btn btn-sm btn-primary"
-                            data-bs-toggle="modal"
-                            data-bs-target="#modal-add-user"
                           >
                             <i class="bi bi-person-plus-fill me-1" aria-hidden="true"> </i>
                             New Product
-                          </button>
+                          </a>
                         </div>
                       </div>
                     </div>
@@ -113,6 +118,10 @@
                             <td>Mar 12, 2025</td>
                             <td class="text-end">
                               <div class="btn-group btn-group-sm">
+                                <form action="{{ route('products.destroy', $pro['id']) }}" method="post">
+                                 @csrf
+                                 @method('DELETE')
+                                
                                 <button
                                   type="button"
                                   class="btn btn-outline-secondary"
@@ -120,12 +129,24 @@
                                 >
                                   <i class="bi bi-pencil" aria-hidden="true"> </i>
                                 </button>
-                                <a href="{{ route('products.create') }}"
-                                  
+                                 <button
+                                  type="submit"
                                   class="btn btn-outline-danger"
+                                  
                                 >
                                   <i class="bi bi-trash" aria-hidden="true"> </i>
-                                </a>
+                                </button>
+                                </form>
+
+
+                                <!-- <a href="{{ route('products.create') }}"
+                                  
+                                 
+                                >
+                                  <i class="bi bi-trash" aria-hidden="true"> </i>
+                                </a> -->
+
+
                               </div>
                             </td>
                           </tr>

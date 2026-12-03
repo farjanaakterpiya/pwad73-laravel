@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name',50);
             $table->string('description',300);
+            $table->string('featured_photo',150);
             $table->decimal('price',8,2);
             $table->integer('quantity');
             $table->timestamps();

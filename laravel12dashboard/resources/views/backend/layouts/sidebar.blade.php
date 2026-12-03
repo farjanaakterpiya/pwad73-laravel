@@ -45,7 +45,7 @@
               id="navigation"
             >
               <li class="nav-item menu-open">
-                <a href="/dashboard" class="nav-link active">
+                <a href="{{ route('products.index') }}" class="nav-link active">
                   <i class="nav-icon bi bi-speedometer"></i>
                   <p>
                     Dashboard
@@ -66,29 +66,19 @@
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="./Products/small-box.html" class="nav-link">
+                    <a href="{{route('products.index')}}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
-                      <p>Manage Product</p>
+                      <p>manage products</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="./Products/info-box.html" class="nav-link">
+                    <a href="{{route('products.create')}}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Add product</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="./Products/cards.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Cards</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="./Products/social.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Social &amp; Post</p>
-                    </a>
-                  </li>
+                  
+                  
                 </ul>
               </li>
 
