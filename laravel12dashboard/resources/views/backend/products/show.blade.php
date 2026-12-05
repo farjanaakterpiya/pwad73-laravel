@@ -34,7 +34,20 @@
             
             <!--end::Row-->
             <!--begin::Row-->
+            <div class= "row">
+            <!--Satrt col-->
+            <div class="col-lg-6"><img src="{{asset($product['featured_photo'])}}" alt="ff" width="400"></div>
+              <h1>{{$product['name']}}</h1>
+              <p>{{$product['description']}}</p>
+            </div>
             
+            <!--/.Start col-->
+
+            <!--Satrt col-->
+
+            <!--/.Start col-->
+
+            </div>
             <!-- /.row (main row) -->
           </div>
           <!--end::Container-->

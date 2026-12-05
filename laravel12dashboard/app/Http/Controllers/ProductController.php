@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -21,7 +21,8 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('backend.products.create');
+       $cats = Category::all();
+        return view('backend.products.create', compact('cats'));
     }
 
     /**
@@ -37,19 +38,30 @@ class ProductController extends Controller
             'price' => 'required|gt:0',
             'quantity' => 'required|gt:0',
             'photo' => 'image|mimes:jpeg,png,jpg|max:2048',
+            'category' =>  'required',
 
         ]);
 
-       
-    //Data insert
-        $imageName = 'PR'.time().'.'.$request->featured_photo->extension();
+        if($request->file('photo') ==""){
+            
+         $imageName = 'nophoto.jpg';
+            
+        }else{
+         $imageName = 'PR'.time().'.'.$request->featured_photo->extension();
         //upoad photo
         $request->file('featured_photo')->move(public_path('backend/product_featured_photos'), $imageName);
         
+        }
+
+       
+    
+       
+        //Data insert
         $product->name = $request->name;
         $product->description = $request->description;
         $product->price = $request->price;
         $product->quantity = $request->quantity;
+        $product->category_id = $request->category;
         $product->featured_photo ='backend/product_featured_photos/'. $imageName;
         //$product->featured_photo = $request->file('featured_photo');
 
@@ -72,7 +84,7 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        //
+       return view('backend.products.show', compact('product'));
     }
 
     /**
