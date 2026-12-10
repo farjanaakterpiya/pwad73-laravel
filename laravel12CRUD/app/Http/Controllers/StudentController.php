@@ -38,7 +38,7 @@ class StudentController extends Controller
         $student->create([
          'name' => $request->name,
         'email' => $request->email,
-        'gender' => $request->gender,
+        'gender' => $request->phone,
         ]);
         
         //$student->save();
