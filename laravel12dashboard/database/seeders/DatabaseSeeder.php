@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 use App\Models\Category;
+use App\Models\Product;                     
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
@@ -30,5 +31,6 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('1p1p1p1p'),
         ]);
        Category::factory(20)->create();
+       Product::factory(200)->create();
     }
 }
