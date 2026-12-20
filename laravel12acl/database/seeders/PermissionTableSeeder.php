@@ -21,7 +21,11 @@ class PermissionTableSeeder extends Seeder
            'product-list',
            'product-create',
            'product-edit',
-           'product-delete'
+           'product-delete',
+           'student-list',
+           'student-create',
+           'student-edit',
+           'student-delete',
         ];
         
         foreach ($permissions as $permission) {
